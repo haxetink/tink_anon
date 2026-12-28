@@ -273,12 +273,18 @@ class Macro {
   }
 
   static public function drillAbstracts(type:Type) {
+    // An abstract can list itself among its `from` types (tink_core 2's
+    // Lazy is from Lazy<Noise>), so remember what was visited.
+    var seen = new Map<String, Bool>();
     function drill(type:haxe.macro.Type):Option<haxe.macro.Type> {
       return
         if(type == null)
           None;
         else switch type.reduce() {
           case t = TAbstract(_.get() => {from: types, params: params}, concrete):
+            var key = haxe.macro.TypeTools.toString(t);
+            if (seen.exists(key)) return None;
+            seen[key] = true;
             for(type in types)
               switch drill(haxe.macro.TypeTools.applyTypeParameters(type.t, params, concrete)) {
                 case Some(t): return Some(t);

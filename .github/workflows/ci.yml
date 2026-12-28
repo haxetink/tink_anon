@@ -8,9 +8,12 @@ on:
 jobs:
   test:
 
-    runs-on: ${{ matrix.target == 'lua' && 'ubuntu-24.04' || 'ubuntu-latest' }}
+    runs-on: ${{ (matrix.target == 'lua' || matrix.target == 'cs') && 'ubuntu-24.04' || 'ubuntu-latest' }}
+    # Haxe 5 (nightly) no longer has the C# and Java source targets.
+    continue-on-error: ${{ matrix.haxe-version == 'nightly' && (matrix.target == 'cs' || matrix.target == 'java') }}
 
     strategy:
+      fail-fast: false
       matrix:
         haxe-version:
           - stable

@@ -114,7 +114,7 @@ class RunTests extends TestCase {
   function testReadOnly() {
     var o:ReadOnly<{i:Int}> = {i: 1};
     assertEquals(1, o.i);
-    Should.notCompile(o.i = 3, ~/Cannot access field or identifier i for writing/);
+    Should.notCompile(o.i = 3, ~/(Cannot access field or identifier i|This expression cannot be accessed) for writing/);
   }
 
   #if haxe4
